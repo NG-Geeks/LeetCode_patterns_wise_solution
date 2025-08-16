@@ -1,0 +1,50 @@
+Problem :: 3. Longest Substring Without Repeating Characters
+
+Given a string s, find the length of the longest substring without duplicate characters.
+
+Time Complexity :: O(N)
+Space Complexity :: O(1) for 1st Approach , O(N) for 2nd Approach
+
+
+Solution : 
+// sliding window Approach 1 
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        vector<int>freq(256,-1);
+        int i=0 , j=0 , ans=0;
+        while(j<s.size()){
+            char c = s[j];
+            if(freq[c] >= i)i = freq[c] + 1;
+            freq[c] = j;
+            ans = max(ans , j-i+1);
+            j++;
+        }
+        return ans;
+    }
+};
+
+// Approach 2  , Set
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        unordered_set<char>set;
+        int start=0;
+        int end=0;
+        int max=0;
+        while(start<s.size()){
+            
+            auto it=set.find(s[start]);
+            if(it==set.end()){
+                if((start-end+1) >= max)
+                    max=start-end+1;
+                set.insert(s[start]);
+                start++;
+            }
+            else{
+                set.erase(s[end]);
+                 end++;}
+        }
+        return max;
+    }
+};
